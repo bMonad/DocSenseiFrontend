@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { getHealthStatus } from "../api";
-import "../styles/LoadingScreen.css";
 
 const ANIMATION_DURATION = 3300;
 const EXIT_DURATION = 450;

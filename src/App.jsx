@@ -1,43 +1,98 @@
-import { useCallback, useState } from "react";
-import { Outlet, ScrollRestoration, useNavigate } from "react-router-dom";
-import { LAST_ID_KEY } from "./Constants/UIConstants";
-import LoadingScreen from "./Components/LoadingScreen";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import { LAST_ID_KEY } from "./Constants/UIConstants";
+import LoadingScreen from "./Components/LoadingScreen";
+import { useToast } from "./Components/ui/ToastProvider";
+import { getDocument } from "./api";
 
 function App() {
   const navigate = useNavigate();
-  const [uploadedDocument, setUploadedDocument] = useState(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { pathname } = useLocation();
+  const notify = useToast();
+  const initialPath = useRef(pathname);
+  const [document, setDocument] = useState(null);
+  const [restoring, setRestoring] = useState(
+    () => pathname === "/" && Boolean(localStorage.getItem(LAST_ID_KEY))
+  );
+  const [splashComplete, setSplashComplete] = useState(false);
 
-  const handleDocumentReady = useCallback((nextDocument) => {
+
+  useEffect(() => {
+    const id = localStorage.getItem(LAST_ID_KEY);
+    if (!id || initialPath.current !== "/") return undefined;
+
+    const controller = new AbortController();
+    getDocument(id, controller.signal)
+      .then((restored) => {
+        setDocument(restored);
+        if (initialPath.current === "/") navigate(`/chat/${encodeURIComponent(restored.id)}`, { replace: true });
+      })
+      .catch((error) => {
+        if (error.name !== "AbortError") {
+          localStorage.removeItem(LAST_ID_KEY);
+          notify(error.message || "We couldn't restore your last document.");
+        }
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setRestoring(false);
+      });
+    return () => controller.abort();
+  }, [navigate, notify]);
+
+
+  const finishSplash = useCallback(() => setSplashComplete(true), []);
+
+
+  const onDocumentReady = useCallback((nextDocument) => {
     if (!nextDocument?.id) {
       throw new Error("The uploaded document did not include an ID.");
     }
 
     localStorage.setItem(LAST_ID_KEY, nextDocument.id);
-    setUploadedDocument(nextDocument);
+    setDocument(nextDocument);
     navigate(`/chat/${encodeURIComponent(nextDocument.id)}`);
   }, [navigate]);
 
-  const finishLoading = useCallback(() => setIsLoading(false), []);
 
-  if (isLoading) {
-    return <LoadingScreen onComplete={finishLoading} />;
+  const onResetDocument = useCallback(() => {
+    localStorage.removeItem(LAST_ID_KEY);
+    setDocument(null);
+    navigate("/upload");
+  }, [navigate]);
+
+
+  if (!splashComplete) {
+    return <LoadingScreen onComplete={finishSplash} />;
   }
 
+  if (restoring) return (
+    <main className="route-loading" role="status">
+      <span className="spinner">
+        Restoring your study space...
+      </span>
+    </main>
+  )
+
+  const isWorkspace = pathname.startsWith("/chat/");
+
   return (
-    <div className="app-shell">
+    <div className={`app-shell${isWorkspace ? "app-shell--workspace" : ""}`}>
       <div className="bg-aurora" aria-hidden="true">
-        <span className="blob blob-violet" />
-        <span className="blob blob-blue" />
+        {!isWorkspace &&
+          <>
+            <span className="blob blob-violet" />
+            <span className="blob blob-blue" />
+          </>
+        }
       </div>
       <ScrollRestoration />
-      <Header />
-      <div className="route-content">
-        <Outlet context={{ document: uploadedDocument, onDocumentReady: handleDocumentReady }} />
+      {!isWorkspace && <Header />}
+      <div className={`route-content${isWorkspace ? "route-content--workspace" : ""}`}>
+        <Outlet context={{ document, onDocumentReady, onResetDocument }} />
       </div>
-      <Footer />
+      {!isWorkspace && <Footer />}
     </div>
   );
 }

@@ -22,11 +22,18 @@ export async function getHealthStatus(signal) {
 }
 
 
-export async function uploadPdf(file, signal) {
+export async function uploadDocument(file, signal) {
   const form = new FormData();
   form.append("file", file);
   return json(
     await fetch(`${API}/api/documents`,
       { method: "POST", body: form, signal })
+  );
+}
+
+
+export async function getDocument(docId, signal) {
+  return json(
+    await fetch(`${API}/api/documents/${docId}`, { signal })
   );
 }

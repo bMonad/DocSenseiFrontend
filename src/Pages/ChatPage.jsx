@@ -1,5 +1,4 @@
 import { useOutletContext } from "react-router-dom";
-import "../styles/ChatPage.css";
 
 export default function ChatPage() {
   const { document } = useOutletContext();

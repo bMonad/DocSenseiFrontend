@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { uploadPdf } from "../api";
+import { uploadDocument } from "../api";
 
 export function useUploader(onReady) {
   const inputRef = useRef(null);
@@ -17,7 +17,7 @@ export function useUploader(onReady) {
       setState({ busy: true, error: "" });
 
       try {
-        onReady(await uploadPdf(file));
+        onReady(await uploadDocument(file));
       } catch (err) {
         setState({
           busy: false,
