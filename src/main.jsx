@@ -1,7 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { RouterProvider } from 'react-router-dom'
-import { router } from './app/router.js'
+import { router } from './app/router.jsx'
 import './index.css'
 import './App.css'
 import ToastProvider from './Components/ui/ToastProvider.jsx'
