@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import HomeIcons from './Home/HomeIcons'
+import HomeIcons from '../Home/HomeIcons'
 import Brand from './Brand'
-import { LINKS } from '../Constants/UIConstants'
+import { LINKS } from '../../Constants/UIConstants'
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router-dom";
-import Header from "./Components/Header";
-import Footer from "./Components/Footer";
+import Header from "./Components/layout/Header";
+import Footer from "./Components/layout/Footer";
 import { LAST_ID_KEY } from "./Constants/UIConstants";
-import LoadingScreen from "./Components/LoadingScreen";
+import LoadingScreen from "./Components/layout/LoadingScreen";
 import { useToast } from "./Components/ui/ToastProvider";
 import { getDocument } from "./api";
 
@@ -69,9 +69,8 @@ function App() {
 
   if (restoring) return (
     <main className="route-loading" role="status">
-      <span className="spinner">
-        Restoring your study space...
-      </span>
+      <span className="spinner" />
+      Restoring your study space...
     </main>
   )
 
