@@ -28,7 +28,7 @@ export default function Benefits() {
           </h2>
           <p className="lead-sm" data-reveal style={{ "--d": "120ms" }}>
             Most AI tools answer from a whole document and hope for the best. DocSensei keeps every answer anchored to
-            the section in front of you.
+            the section in front of you, so you can learn with the original document close at hand.
           </p>
 
           <ul className="benefit-list">

@@ -8,7 +8,7 @@ export default function Hero({ onExplore }) {
         <div className="hero-copy">
           <div className="eyebrow">
             <HomeIcons name="sparkles" size={16} />
-            Your Sensei for PDFs
+            Your Sensei for your Docs
           </div>
           <h1>Make sense of the <span>pages that matter.</span></h1>
           <p className="hero-description">
@@ -17,7 +17,7 @@ export default function Hero({ onExplore }) {
 
           <div className="hero-actions">
             <button type="button" className="button-primary" onClick={onExplore}>
-              Explore your PDF
+              Explore your document
               <HomeIcons name="arrow" size={18} />
             </button>
             <a className="button-secondary" href="#how">
@@ -30,7 +30,7 @@ export default function Hero({ onExplore }) {
               <span className="note-check">
                 <HomeIcons name="check" size={14} />
               </span>
-              Text-based PDFs · Up to 25 MB · 400 pages
+              PDF, DOCX, PPTX, TXT, Markdown &amp; HTML
             </li>
             <li>
               <span className="note-check">
