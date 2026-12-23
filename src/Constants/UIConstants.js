@@ -52,3 +52,14 @@ export const FEATURES = [
     text: "Refresh the page and your last document is right there. Uploading the same PDF again is instant.",
   },
 ];
+
+export const ACCEPTED_FILES = ".pdf,.txt,.md,.markdown,.html,.htm,.docx,.pptx";
+
+export const NOTICE_ACCEPTED_KEY = "docsensei:upload-notice-accepted";
+
+export const PROCESSING_MESSAGES = [
+  "Your study space is taking shape",
+  "We’re finding the structure and key ideas",
+  "Gathering the details that matter most",
+  "Almost ready to explore your document",
+];
