@@ -3,8 +3,8 @@ import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
 
 const HomePage = lazy(() => import("../Pages/HomePage.jsx"));
-const ChatPage = lazy(() => import("../Pages/ChatPage.jsx"));
 const UploadPage = lazy(() => import("../Pages/UploadPage.jsx"));
+const ChatPage = lazy(() => import("../Pages/ChatPage.jsx"));
 
 function PageFallback() {
   return <main className="route-loading" role="status">

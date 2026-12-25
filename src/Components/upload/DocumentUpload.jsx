@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import HomeIcons from "../../Components/Home/HomeIcons";
 import { useToast } from "../ui/ToastProvider";
 import UploadNotice from "../ui/UploadNotice";
-import { ACCEPTED_FILES, NOTICE_ACCEPTED_KEY, PROCESSING_MESSAGES } from "../../Constants/UIConstants";
+import { ACCEPTED_FILES, MAX_UPLOAD_MB, MAX_UPLOAD_BYTES, NOTICE_ACCEPTED_KEY, PROCESSING_MESSAGES } from "../../Constants/UIConstants";
 import { uploadDocument } from "../../api";
 
 const DocumentUpload = ({ onReady }) => {
@@ -31,6 +31,10 @@ const DocumentUpload = ({ onReady }) => {
     const extension = file.name.split(".").pop()?.toLowerCase();
     if (!ACCEPTED_FILES.split(",").includes(`.${extension}`)) {
       notify("Choose a PDF, DOCX, PPTX, TXT, Markdown, or HTML file.");
+      return;
+    }
+    if (file.size > MAX_UPLOAD_BYTES) {
+      notify(`File is larger than ${MAX_UPLOAD_MB} MB. Choose a smaller file and try again.`);
       return;
     }
 
@@ -112,7 +116,7 @@ const DocumentUpload = ({ onReady }) => {
                       Upload a file
                     </span>
                     <span className="upload-limits">
-                      PDF, DOCX, PPTX, TXT, Markdown, HTML <i /> Up to 25 MB <i /> 400 pages max
+                      PDF, DOCX, PPTX, TXT, Markdown, HTML <i /> Up to {MAX_UPLOAD_MB} MB <i /> 300 pages max
                     </span>
                   </>
                 )}

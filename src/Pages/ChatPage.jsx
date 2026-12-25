@@ -1,15 +1,51 @@
-import { useOutletContext } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useOutletContext, useParams } from "react-router-dom";
+import { useToast } from "../Components/ui/ToastProvider";
+import { getDocument } from "../api";
 
 export default function ChatPage() {
-  const { document } = useOutletContext();
-  const documentName =
-    document?.title ?? "Your PDF";
+  const { documentId } = useParams();
+  const notify = useToast();
+  const { document: currentDocument, onResetDocument } = useOutletContext();
+  const [loadedDocument, setLoadedDocument] = useState({ id: null, document: null, loading: true });
 
-  return (
-    <main className="chat-page">
-      <span><strong>{documentName}</strong> has been uploaded. This is your chat space for the document.</span>
+  const contextDocument = currentDocument?.id === documentId ? currentDocument : null;
 
-      <p>Please note that the chat functionality is still under development. You will be able to ask questions and receive answers based on the content of your uploaded PDF in the near future.</p>
-    </main>
-  );
+  const loading = !contextDocument && (loadedDocument.id !== documentId || loadedDocument.loading);
+
+  const document = contextDocument ?? (loadedDocument.id === documentId ? loadedDocument.document : null);
+
+  useEffect(() => {
+    if (currentDocument?.id === documentId) return undefined;
+
+    const controller = new AbortController();
+    getDocument(documentId, controller.signal)
+      .then((document) => setLoadedDocument({ id: documentId, document, loading: false }))
+      .catch((error) => {
+        if (error.name === "AbortError") return;
+        notify(error.message || "We couldn’t open this document.");
+        setLoadedDocument({ id: documentId, document: null, loading: false });
+      });
+    return () => controller.abort();
+  }, [currentDocument, documentId, notify]);
+
+
+  if (loading) return <main className="route-landing" role="status">
+    <span className="spinner">Opening your study space...</span>
+  </main>
+  if (!document) {
+    return (
+      <main className="route-error">
+        <h1>This study space isn’t available</h1>
+        <p>Upload a document to start a new study session.</p>
+        <button type="button" className="button-primary" onClick={onResetDocument}>Go to upload</button>
+      </main>
+    );
+  }
+
+  return <div>
+    <h2>{document.title}</h2>
+    <p>Welcome to your study space!</p>
+  </div>
+
 }
