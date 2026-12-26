@@ -14,13 +14,14 @@ function App() {
   const initialPath = useRef(pathname);
   const [document, setDocument] = useState(null);
   const [restoring, setRestoring] = useState(
-    () => pathname === "/" && Boolean(localStorage.getItem(LAST_ID_KEY))
+    () => pathname === "/" && Boolean(sessionStorage.getItem(LAST_ID_KEY))
   );
   const [splashComplete, setSplashComplete] = useState(false);
 
 
   useEffect(() => {
-    const id = localStorage.getItem(LAST_ID_KEY);
+    sessionStorage.removeItem(LAST_ID_KEY);
+    const id = sessionStorage.getItem(LAST_ID_KEY);
     if (!id || initialPath.current !== "/") return undefined;
 
     const controller = new AbortController();
@@ -31,7 +32,7 @@ function App() {
       })
       .catch((error) => {
         if (error.name !== "AbortError") {
-          localStorage.removeItem(LAST_ID_KEY);
+          sessionStorage.removeItem(LAST_ID_KEY);
           notify(error.message || "We couldn't restore your last document.");
         }
       })
@@ -50,14 +51,14 @@ function App() {
       throw new Error("The uploaded document did not include an ID.");
     }
 
-    localStorage.setItem(LAST_ID_KEY, nextDocument.id);
+    sessionStorage.setItem(LAST_ID_KEY, nextDocument.id);
     setDocument(nextDocument);
     navigate(`/chat/${encodeURIComponent(nextDocument.id)}`);
   }, [navigate]);
 
 
   const onResetDocument = useCallback(() => {
-    localStorage.removeItem(LAST_ID_KEY);
+    sessionStorage.removeItem(LAST_ID_KEY);
     setDocument(null);
     navigate("/upload");
   }, [navigate]);

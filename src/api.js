@@ -37,3 +37,16 @@ export async function getDocument(docId, signal) {
     await fetch(`${API}/api/documents/${docId}`, { signal })
   );
 }
+
+
+export async function getSummary(docId, sectionId, signal) {
+  return json(await fetch(`${API}/api/documents/${docId}/sections/${sectionId}/summary`, { signal }));
+}
+
+
+export async function getSectionContent(docId, sectionId, signal) {
+  return json(await fetch(`${API}/api/documents/${docId}/sections/${sectionId}/content`, { signal }));
+}
+
+
+export const pdfFileUrl = (docId) => `${API}/api/document/${docId}/file`;

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useOutletContext, useParams } from "react-router-dom";
 import { useToast } from "../Components/ui/ToastProvider";
 import { getDocument } from "../api";
+import Workspace from "../Components/workspace/Workspace";
 
 export default function ChatPage() {
   const { documentId } = useParams();
@@ -43,9 +44,6 @@ export default function ChatPage() {
     );
   }
 
-  return <div>
-    <h2>{document.title}</h2>
-    <p>Welcome to your study space!</p>
-  </div>
+  return <Workspace key={document.id} doc={document} onReset={onResetDocument} />
 
 }
