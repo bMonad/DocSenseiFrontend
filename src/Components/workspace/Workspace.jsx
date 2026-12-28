@@ -4,6 +4,9 @@ import { useMemo, useRef, useState } from "react";
 import Outline from "./Outline";
 import PaneDivider from "./PaneDivider";
 import Preview from "./Preview";
+import Chat from "./Chat";
+import { useSectionChats } from "../../Utils/useDocumentStudy";
+import Summary from "./Summary";
 
 function firstLeafId(outline) {
   for (const node of outline) {
@@ -31,6 +34,7 @@ export default function Workspace({ doc, onReset }) {
   const [outlineCollapsed, setOutlineCollapsed] = useState(false);
   const [studyCollapsed, setStudyCollapsed] = useState(false);
   const nodes = useMemo(() => indexNodes(doc.outline), [doc]);
+  const { chats, busyId, send, stop } = useSectionChats(doc.id);
   const node = nodes.get(activeId);
 
 
@@ -141,7 +145,18 @@ export default function Workspace({ doc, onReset }) {
             {studyCollapsed ? (
               <div className="pane pane-study study-collapsed-pane" aria-hidden="true" />
             ) : (
-              <h3>Summary</h3>
+              <div className="pane pane-study">
+                <Chat
+                  key={node.id}
+                  node={node}
+                  messages={chats[node.id] ?? []}
+                  busyId={busyId}
+                  onSend={(question) => send(node.id, question)}
+                  onStop={stop}
+                >
+                  <Summary docId={doc.id} node={node} />
+                </Chat>
+              </div>
             )}
           </>
         ) : (

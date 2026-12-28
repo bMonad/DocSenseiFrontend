@@ -43,9 +43,7 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
   color: #44375f;
-  font-size: 20px;
   font-weight: 900;
   letter-spacing: -0.045em;
 }
@@ -742,6 +740,9 @@
 }
 .app-shell--workspace .route-content {
   padding-top: 0;
+}
+.route-content--workspace .route-loading {
+  min-height: 100vh;
 }
 .route-content--workspace .workspace {
   height: 100vh;

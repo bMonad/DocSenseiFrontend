@@ -67,3 +67,9 @@ export const PROCESSING_MESSAGES = [
   "Gathering the details that matter most",
   "Almost ready to explore your document",
 ];
+
+export const STARTERS = [
+  "Explain this in simpler terms",
+  "What are the key terms here?",
+  "Quiz me with 3 questions"
+];

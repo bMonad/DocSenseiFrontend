@@ -5,8 +5,14 @@ import { useToast } from "../ui/ToastProvider.jsx";
 export default function Preview({ docId, node, sourceType }) {
   const notify = useToast();
   const scroller = useRef(null);
-  const [content, setContent] = useState("");
-  const [error, setError] = useState("");
+  const [sectionState, setSectionState] = useState({
+    key: "",
+    content: "",
+    error: "",
+  });
+  const sectionKey = `${sourceType}:${docId}:${node.id}`;
+  const content = sectionState.key === sectionKey ? sectionState.content : "";
+  const error = sectionState.key === sectionKey ? sectionState.error : "";
 
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 });
@@ -15,18 +21,19 @@ export default function Preview({ docId, node, sourceType }) {
   useEffect(() => {
     if (sourceType === "pdf") return undefined;
     const controller = new AbortController();
-    setContent("");
-    setError("");
     getSectionContent(docId, node.id, controller.signal)
-      .then((result) => setContent(result.content))
+      .then((result) => {
+        if (controller.signal.aborted) return;
+        setSectionState({ key: sectionKey, content: result.content, error: "" });
+      })
       .catch((err) => {
         if (err.name !== "AbortError") {
-          setError(err.message);
+          setSectionState({ key: sectionKey, content: "", error: err.message });
           notify(err.message || "We couldn’t load this document section.");
         }
       });
     return () => controller.abort();
-  }, [docId, node.id, sourceType, notify]);
+  }, [docId, node.id, sectionKey, sourceType, notify]);
 
   if (sourceType !== "pdf") {
     return (

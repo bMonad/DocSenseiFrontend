@@ -20,7 +20,6 @@ function App() {
 
 
   useEffect(() => {
-    sessionStorage.removeItem(LAST_ID_KEY);
     const id = sessionStorage.getItem(LAST_ID_KEY);
     if (!id || initialPath.current !== "/") return undefined;
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 
 function containsId(node, id) {
@@ -9,10 +9,6 @@ function OutlineNode({ node, activeId, onSelect, locationLabel }) {
   const hasChildren = node.children.length > 0;
   const holdsActive = containsId(node, activeId);
   const [open, setOpen] = useState(node.level < 2 || holdsActive);
-
-  useEffect(() => {
-    if (holdsActive) setOpen(true);
-  }, [holdsActive]);
 
   return (
     <li>

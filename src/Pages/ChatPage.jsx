@@ -31,8 +31,9 @@ export default function ChatPage() {
   }, [currentDocument, documentId, notify]);
 
 
-  if (loading) return <main className="route-landing" role="status">
-    <span className="spinner">Opening your study space...</span>
+  if (loading) return <main className="route-loading" role="status">
+    <span className="spinner" aria-hidden="true" />
+    Opening your study space...
   </main>
   if (!document) {
     return (
